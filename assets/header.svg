@@ -41,7 +41,7 @@
     <text x="84" y="210" clip-path="url(#type4)">Network meta-analysis · R Shiny</text>
   </g>
 
-  <text x="60" y="268" fill="#9fb7cc" font-size="17">Turning biomedical data into publication-ready results</text>
+  <text x="60" y="268" fill="#9fb7cc" font-size="17">Clinical trials · causal inference · evidence synthesis</text>
 
   <!-- Right: animated Kaplan-Meier plot -->
   <g transform="translate(740,52)">
