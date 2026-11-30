@@ -19,6 +19,7 @@ query($login: String!) {
       totalCount
       nodes {
         name
+        isArchived
         stargazerCount
         forkCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -60,7 +61,9 @@ def fetch(login):
 
 
 def summarize(user, login):
-    repos = [r for r in user["repositories"]["nodes"] if r["name"].lower() != login.lower()]
+    # the profile repo and archived repos are not projects
+    repos = [r for r in user["repositories"]["nodes"]
+             if r["name"].lower() != login.lower() and not r.get("isArchived")]
     langs = {}
     for r in repos:
         for e in r["languages"]["edges"]:
@@ -109,6 +112,8 @@ def stats_svg(s, t):
         ("pr", "PRs and issues opened", s["prs_issues"]),
         ("calendar", "Contributions, last 12 months", s["contributions"]),
     ]
+    # a row of zeros says less than no row; repos and activity always show
+    rows = [r for r in rows if r[2] > 0 or r[0] in ("repo", "commit", "calendar")]
     body = []
     for i, (icon, label, value) in enumerate(rows):
         y = 70 + i * 26
